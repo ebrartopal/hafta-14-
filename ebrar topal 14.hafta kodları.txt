@@ -1,0 +1,83 @@
+SELECT        SUM(sut_lt) / COUNT(sut_lt) AS Expr1
+FROM            alinan_sut
+
+SELECT        sut_id, musteri_kodu, sut_fiyat, sut_lt, sut_tutar, tarih
+FROM            alinan_sut
+WHERE        (sut_lt <
+                             (SELECT        SUM(sut_lt) / COUNT(sut_lt) AS Expr1
+                               FROM            alinan_sut AS alinan_sut_1))
+
+
+
+SELECT        sut_id, musteri_kodu, sut_fiyat, sut_lt, sut_tutar, tarih
+FROM            alinan_sut
+WHERE        (sut_lt <
+                             (SELECT        AVG(sut_lt) AS Expr1
+                               FROM            alinan_sut AS alinan_sut_1))
+
+
+SELECT        sut_id, musteri_kodu, sut_fiyat, sut_lt, sut_tutar, tarih
+FROM            alinan_sut
+WHERE        (musteri_kodu = 229)
+
+
+
+SELECT        musteri_kodu, SUM(sut_lt) AS Expr1
+FROM            alinan_sut
+GROUP BY musteri_kodu
+
+
+
+
+SELECT        musteri_kodu, SUM(sut_lt) AS Expr1
+FROM            alinan_sut
+where (musteri_kodu=229)
+GROUP BY musteri_kodu
+
+
+select alinan_sut. musteri_kodu, alinan_sut,sut_tutar, verilen_urun.urun_tutar
+from alinan_sut
+ınner joın  verilen_urun 
+ON alİnan_sut.musteri_kodu= verilen_urun.musteri_kodu
+
+
+
+select alinan_sut. musteri_kodu,sum( alinan_sut,sut_tutar), sum(verilen_urun.urun_tutar)
+from alinan_sut
+ınner joın  verilen_urun 
+ON alİnan_sut.musteri_kodu= verilen_urun.musteri_kodu
+group by alinan_sut.musteri_kodu order by alinan_sut.musteri_kodu desc
+
+
+
+SELECT        AVG(ali) AS Expr1
+FROM            (SELECT        musteri_kodu, SUM(sut_lt) AS ali
+                          FROM            alinan_sut
+                          GROUP BY musteri_kodu) AS derivedtbl_1
+
+
+
+SELECT        AVG(urun_tutar) AS Expr1
+FROM            verilen_urun
+
+
+
+SELECT        AVG(SUM(sut_lt)) AS Expr1
+FROM            (SELECT        musteri_kodu, SUM(sut_lt) 
+                          FROM            alinan_sut
+                          GROUP BY musteri_kodu) AS derivedtbl_1
+
+select sum(sut_tutar)
+from alinan_sut
+where tarih between '2014-12-01' and '2014-12-30'
+
+
+
+
+
+
+
+
+
+
+
